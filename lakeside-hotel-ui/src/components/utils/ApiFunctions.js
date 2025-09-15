@@ -32,10 +32,9 @@ export async function addRoom(photo, roomType, roomPrice) {
 /* This method gets all Room Types from the database */
 export async function getRoomTypes() {
     try {
-        const response = await api.get("/rooms/room-types");
-        return response.data;
+        const response = await api.get("/rooms/room/types");
+        return response.data
     } catch (error) {
-        console.error("Error fetching room types:", error);
         throw new Error("Failed to fetch room types");
     }
 }

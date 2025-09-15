@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import { addRoom } from '../utils/ApiFunctions';
+import RoomTypeSelector from '../common/RoomTypeSelector';
+
 const AddRoom = () => {
   const[newRoom, setNewRoom] = useState({
     photo: null,
@@ -12,12 +14,12 @@ const AddRoom = () => {
 
   const handleRoomInputChange = (e) => {
     const name = e.target.name;
-    const value = e.target.value;
+    let value = e.target.value
     if(name === "roomPrice") {
         if(!isNaN(value)) {
             value.parseInt(value)
         } else {
-        value = "";
+            value = "";
         }
     }
     setNewRoom({
@@ -53,19 +55,51 @@ const AddRoom = () => {
     } catch (error) {
       setErrorMessage("error.message");
     }
-    setSuccessMessage("");
-    setErrorMessage("");
   }
 
   return (
-    <section>
-        <div>
-            <div>
-                <h2>Add New Room</h2>
+    <section className="container, mt-5 mb-5">
+        <div className='row justify-content-center'>
+            <div className='col-md-8 col-lg-6'>
+                <h2 className='mt-5 mb-2'>Add New Room</h2>
+                <form onSubmit={handleSubmit} encType="multipart/form-data">
+                    <div className='mb-3'>
+                        <label htmlFor='roomType' className='form-label'>Room Type</label>
+                        <div>
+                            <RoomTypeSelector handleRoomInputChange={handleRoomInputChange} newRoom={newRoom} />
+                        </div>
+                    </div>
+                    <div className='mb-3'>
+                        <label htmlFor='roomPrice' className='form-label'>Room Price</label>
+                        <input 
+                            className='form-control' 
+                            required id='roomPrice' 
+                            name='roomPrice' 
+                            type='number'
+                            value={newRoom.roomPrice} onChange={handleRoomInputChange} />
+                    </div>
+                    <div className='mb-3'>
+                        <label htmlFor='photo' className='form-label'>Photo</label>
+                        <input 
+                            className='form-control' 
+                            required id='photo' 
+                            name='photo' 
+                            type='file' 
+                            onChange={handleImageChange} />
+                            {imagePreview && (
+                                <div className='mt-3'>
+                                    <img src={imagePreview} alt='Preview Room Photo' style={{maxWidth: '400px', maxHeight: '400px', objectFit: 'cover'}} className='mb-3' />
+                                </div>
+                            )}
+                    </div>
+                    <div className='d-grid d-md-flex mt-2'>
+                        <button type='submit' className='btn btn-outline-primary ml-5'> Save Room </button>
+                    </div>
+                </form>
             </div>
         </div>
     </section>
-    
+
   )
 }
 
